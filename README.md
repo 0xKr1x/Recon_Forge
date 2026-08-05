@@ -143,12 +143,26 @@ Scan a massive list of assets. Use `--mode auto` so the tool automatically deter
 python main.py -t bug_bounty_scope.txt --mode auto -o HackerOne_Scan
 ```
 
-**4. Advanced JavaScript Analysis**
-Turn on the `--js` flag to actively download all discovered JavaScript files, parse them for hardcoded API keys/secrets, extract hidden API endpoints, and identify DOM XSS sinks:
+**4. Advanced JavaScript Analysis & Secrets Extraction**
+Turn on the `--js` flag to activate the deeply integrated JavaScript analysis engine. Instead of just collecting `.js` URLs, this module actively downloads and parses every discovered JavaScript and TypeScript file in real-time to uncover high-impact vulnerabilities:
+
+* **API Key & Secret Hunting**: Uses extensive, highly-tuned Regex patterns to identify and extract exposed credentials, including:
+  * AWS Access Keys & Secrets
+  * Google Cloud / Maps API Keys
+  * Stripe Secret Keys
+  * PayPal Secret Tokens
+  * GitHub Personal Access Tokens
+  * Slack Webhook Tokens & Bot Tokens
+  * Weglot API Keys (`wg_...`)
+  * JWT (JSON Web Tokens)
+  * Mailgun API Keys
+  * Generic keys (matches patterns for `api_key`, `secret_key`, `access_token`, `bearer_token`, etc.)
+* **Hidden Endpoint Extraction**: Parses the JavaScript AST and regex to find hidden API routes, internal dev endpoints, and GraphQL paths that weren't discovered during crawling.
+* **DOM XSS Sinks**: Identifies dangerous JavaScript sinks (like `innerHTML`, `document.write`, `eval()`) to flag potential DOM-based XSS vulnerabilities.
+
 ```bash
 python main.py -t example.com --mode wild --js
 ```
-
 ---
 ## License
 MIT License. See `LICENSE` for more information.
