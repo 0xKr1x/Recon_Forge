@@ -6,8 +6,15 @@
 
 ---
 
+<div align="center">
+  <h1>🛡️ Recon_Forge 🛡️</h1>
+  <p><strong>A Modern, High-Performance, Context-Driven Reconnaissance Framework for Bug Bounty Hunters</strong></p>
+</div>
+
+---
+
 ## 📖 Overview
-**Recon_Forge** is an advanced, blazing-fast orchestration framework written in Python (`asyncio`) designed specifically for bug bounty hunters and penetration testers. Unlike monolithic Bash scripts, Recon_Forge leverages asynchronous execution to pipeline industry-standard tools (Subfinder, Katana, Nuclei, KXSS, etc.) intelligently. 
+**Recon_Forge** is an advanced, blazing-fast orchestration framework written in Python (`asyncio`) designed specifically for bug bounty hunters and penetration testers. Unlike monolithic Bash scripts, Recon_Forge leverages asynchronous execution to pipeline industry-standard tools (Subfinder, Katana, KXSS, etc.) intelligently. 
 
 It handles the entire reconnaissance lifecycle: from initial subdomain discovery and DNS resolution to deep web crawling, JavaScript analysis, and vulnerability scoring—all while streaming millions of data points straight to disk without exhausting your machine's memory.
 
@@ -41,7 +48,7 @@ Recon_Forge processes this initial seed and generates a clean, highly actionable
 - **`endpoints.txt`**: API endpoints and routes discovered during crawling and JS analysis.
 - **`params.txt`**: URLs containing parameters (ideal for SQLi, XSS, SSRF hunting).
 - **`priority_targets.txt`**: Highly suspicious URLs flagged by the built-in Scoring Engine.
-- **`vulnerabilities.json`**: Identified vulnerabilities (from KXSS, Nuclei).
+- **`vulnerabilities.json`**: Identified vulnerabilities (from KXSS, ..etc).
 
 ---
 
@@ -143,11 +150,6 @@ Turn on the `--js` flag to actively download all discovered JavaScript files, pa
 ```bash
 python main.py -t example.com --mode wild --js
 ```
-
----
-
-## ⚠️ Important Note
-Do not commit the `output/` folder to a public repository! This will leak sensitive bug bounty targets and vulnerability data. The included `.gitignore` file is configured to prevent this automatically.
 
 ---
 ## License
