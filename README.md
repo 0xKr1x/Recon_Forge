@@ -1,7 +1,5 @@
 <div align="center">
   <img src="logo.png" alt="Recon_Forge Logo" width="400" />
-  <h1>Recon_Forge</h1>
-  <p><strong>A Modern, High-Performance, Context-Driven Reconnaissance Framework for Bug Bounty Hunters</strong></p>
 </div>
 
 ---
