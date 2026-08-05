@@ -1,0 +1,199 @@
+tools:
+  subfinder:
+    timeout: 300
+    threads: 100
+    recursive: true
+    sources: "all"
+  
+  assetfinder:
+    timeout: 120
+  
+  crtsh:
+    timeout: 30
+    include_expired: false
+
+  dnsx:
+    timeout: 60
+    threads: 100
+    retries: 3
+    dns_server: "8.8.8.8"
+  
+  httpx:
+    timeout: 10
+    threads: 100
+    follow_redirects: true
+    status_code: true
+    title: true
+    tech_detect: true
+    response_time: true
+  
+  katana:
+    depth: 5                    # Crawl depth
+    timeout: 300                # Total timeout in seconds
+    parallelism: 10             # Concurrent requests
+    headless: false             # Use headless browser for JS rendering
+    field: "url"                # Field to output (url, endpoint, etc.)
+    no_scope: false             # Disable scope checking
+    js_crawl: true              # Crawl and extract JavaScript files
+    extract_js: true            # Extract endpoints from JavaScript
+    keep_files: true            # Keep files (don't filter extensions)
+    silent: true                # Silent mode (no extra output)
+  
+  wayback:
+    timeout: 300                 # Request timeout in seconds
+    limit: 10000                # Max URLs per domain
+    max_domains: 500
+    batch_size: 10              # Domains to process per batch
+    collapse: "urlkey"          # Deduplicate similar URLs
+    output_format: "json"       # Output format (json or text)
+  
+  gf:
+    patterns:
+      - xss
+      - sqli
+      - lfi
+      - rce
+      - ssrf
+      - redirect
+      - idor
+    
+  # Optional: Additional crawling tools
+  gospider:
+    timeout: 300
+    depth: 3
+    concurrency: 10
+    js_crawl: true
+  
+  gau:
+    timeout: 60
+    threads: 10
+    providers: "wayback,otx,commoncrawl"
+
+concurrency:
+  max_parallel_modules: 10      # Maximum modules running in parallel
+  max_tools_per_module: 5       # Maximum tools per module
+  module_timeout: 600           # Module timeout in seconds
+  max_concurrent_targets: 3     # Limit concurrent target processing
+  crawling_concurrency: 10      # Concurrent crawling requests
+
+output:
+  format:
+    - json
+    - txt
+  save_intermediate: true       # Save intermediate results
+  compress_output: false        # Compress output files
+  consolidate_results: true     # Generate consolidated reports
+  separate_js_files: true       # Save JavaScript files separately
+  save_endpoints: true          # Save discovered endpoints
+  output_encoding: "utf-8"      # Output file encoding
+
+logging:
+  level: INFO                   # Log level (DEBUG, INFO, WARNING, ERROR)
+  file: output/recon_forge.log  # Log file path
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  max_size_mb: 100              # Maximum log file size in MB
+  backup_count: 5               # Number of backup log files
+
+scan:
+  threads: 100                  # Default thread count
+  rate_limit: 100               # Requests per second
+  timeout: 30                   # Default timeout in seconds
+  retries: 3                    # Number of retries on failure
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  random_user_agent: false      # Use random user agents
+  follow_redirects: true        # Follow HTTP redirects
+  max_redirects: 10             # Maximum redirects to follow
+
+crawling:
+  enabled: true                 # Enable crawling modules
+  wayback_enabled: true         # Enable Wayback Machine crawling
+  katana_enabled: true          # Enable Katana crawling
+  max_urls_per_domain: 10000    # Maximum URLs to collect per domain
+  min_response_time: 0.1        # Minimum response time in seconds
+  max_response_time: 30         # Maximum response time in seconds
+  filter_extensions:            # File extensions to exclude
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".gif"
+    - ".svg"
+    - ".ico"
+    - ".css"
+    - ".mp4"
+    - ".mp3"
+    - ".pdf"
+    - ".doc"
+    - ".docx"
+  include_extensions:           # File extensions to prioritize
+    - ".js"
+    - ".php"
+    - ".asp"
+    - ".aspx"
+    - ".jsp"
+    - ".do"
+    - ".action"
+    - ".json"
+    - ".xml"
+
+javascript:
+  analyze: true                 # Analyze JavaScript files
+  extract_endpoints: true       # Extract endpoints from JS
+  find_secrets: true            # Find secrets/tokens in JS
+  max_js_size_mb: 10            # Maximum JS file size to analyze
+  js_parallelism: 5             # Concurrent JS file processing
+
+scoring:
+  enabled: false                # Enable scoring engine
+  weights:
+    subdomain: 1
+    url: 2
+    param: 3
+    vulnerability: 10
+    js_file: 1.5
+    endpoint: 2
+  thresholds:
+    critical: 9
+    high: 7
+    medium: 4
+    low: 1
+
+target_management:
+  normalize_wildcards: true     # Convert *.domain.com to domain.com
+  skip_invalid_targets: true    # Skip invalid domains instead of failing
+  max_targets_per_file: 1000    # Limit for large target files
+  validate_ssl: false           # Optional SSL validation
+  timeout_per_target: 600       # Timeout per target in seconds
+  
+storage:
+  database:
+    enabled: false              # Enable database storage
+    type: "sqlite"              # Database type (sqlite, postgres, mysql)
+    path: "output/recon_forge.db"
+    connection_string: ""
+  cache:
+    enabled: true               # Enable result caching
+    ttl_seconds: 3600           # Cache TTL in seconds
+    max_size_mb: 500            # Maximum cache size
+
+reports:
+  html:
+    enabled: false              # Generate HTML reports
+    template: "templates/report.html"
+  pdf:
+    enabled: false              # Generate PDF reports
+    template: "templates/report.pdf"
+  markdown:
+    enabled: true               # Generate Markdown reports
+    path: "output/report.md"
+
+notifications:
+  enabled: false                # Enable notifications
+  webhook:
+    url: ""
+    method: "POST"
+  email:
+    smtp_server: ""
+    smtp_port: 587
+    username: ""
+    password: ""
+    recipients: []
